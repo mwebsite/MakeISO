@@ -12,7 +12,7 @@ A simple, user-friendly macOS GUI tool for creating `.iso` and `.img` disk image
 
 ## Requirements
 
-- macOS [13.0 Ventura or later]
+- macOS [14.1 Ventura or later]
 
 ## Installation
 
