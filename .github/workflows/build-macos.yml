@@ -26,7 +26,7 @@ jobs:
       - name: Just Build
         run: |
            mkdir -p MakeISO/Contents
-           cp -R makeisov1.0build1/* MakeISO/Contents/
+           cp -R makeiso1.0build1/* MakeISO/Contents/
            chmod +x MakeISO.app/Contents/MacOS/MakeISO
            ditto -c -k --sequesterRsrc --keepParent MakeISO.app Makeiso-v1
 
