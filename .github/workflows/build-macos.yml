@@ -1,0 +1,38 @@
+name: Build MakeISO MacOS
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+  #     - release
+
+jobs:
+  build-basilisk:
+    name: Build MakeISO MacOS -  ${{ matrix.config.name }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - name: universal
+            arch: universal
+            compiler-arch: aarch64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Just Build
+        run: |
+           mkdir -p MakeISO/Contents
+           cp -R makeisov1.0build1/* MakeISO.app/Contents/
+           chmod +x MakeISO.app/Contents/MacOS/MakeISO
+           ditto -c -k --sequesterRsrc --keepParent MakeISO.app Makeiso-v1
+
+           - name: Upload Artifact
+           uses: actions/upload-Artifact@v4
+           with:
+           name: MakeISO-v1.0-Build1
+           path: MakeISO-v1.0-Build1.zip
+           
