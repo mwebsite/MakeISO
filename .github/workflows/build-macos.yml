@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-makeiso:
-    name: Build MakeISO MacOS -  ${{ matrix.config.name }}
+    name: Build MakeISO MacOS - ${{ matrix.config.name }}
     runs-on: macos-latest
     strategy:
       fail-fast: false
@@ -25,16 +25,15 @@ jobs:
 
       - name: Just Build
         run: |
-           ls -la
-           SRC_DIR=$(find . -maxdepth 3 -type d -name "makeisov1.0build1" | head -n 1)
-           mkdir -p MakeISO/Contents
-           cp -R makeiso1.0build1/* MakeISO/Contents/
-           chmod +x MakeISO/Contents/MacOS/MakeISO
-           ditto -c -k --sequesterRsrc --keepParent /Users/Runner/Documents/MakeISO.app Makeiso-v1
+          ls -la
+          SRC_DIR=$(find . -maxdepth 3 -type d -name "makeiso1.0build1" | head -n 1)
+          mkdir -p MakeISO.app/Contents
+          cp -R "$SRC_DIR"/* MakeISO.app/Contents/
+          chmod +x MakeISO.app/Contents/MacOS/MakeISO
+          ditto -c -k --sequesterRsrc --keepParent MakeISO.app MakeISO-v1.0-Build1.zip
 
-           - name: Upload Artifact
-           uses: actions/upload-Artifact@v4
-           with:
-           name: MakeISO-v1.0-Build1
-           path: MakeISO-v1.0-Build1.zip
-           
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MakeISO-v1.0-Build1
+          path: MakeISO-v1.0-Build1.zip
