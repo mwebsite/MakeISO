@@ -25,6 +25,8 @@ jobs:
 
       - name: Just Build
         run: |
+           ls -la
+           SRC_DIR=$(find . -maxdepth 3 -type d -name "makeisov1.0build1" | head -n 1)
            mkdir -p MakeISO/Contents
            cp -R makeiso1.0build1/* MakeISO/Contents/
            chmod +x MakeISO/Contents/MacOS/MakeISO
