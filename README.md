@@ -43,6 +43,3 @@ open MakeISO.xcodeproj
 
 Build and run the project using Xcode.
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
