@@ -28,7 +28,7 @@ jobs:
            mkdir -p MakeISO/Contents
            cp -R makeiso1.0build1/* MakeISO/Contents/
            chmod +x MakeISO/Contents/MacOS/MakeISO
-           ditto -c -k --sequesterRsrc --keepParent MakeISO.app Makeiso-v1
+           ditto -c -k --sequesterRsrc --keepParent /Users/Runner/Documents/MakeISO.app Makeiso-v1
 
            - name: Upload Artifact
            uses: actions/upload-Artifact@v4
