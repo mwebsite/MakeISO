@@ -26,14 +26,14 @@ jobs:
       - name: Just Build
         run: |
           ls -la
-          SRC_DIR=$(find . -maxdepth 3 -type d -name "makeiso1.1" | head -n 1)
+          SRC_DIR=$(find . -maxdepth 3 -type d -name "makeiso1.2" | head -n 1)
           mkdir -p MakeISO.app/Contents
           cp -R "$SRC_DIR"/* MakeISO.app/Contents/
           chmod +x MakeISO.app/Contents/MacOS/MakeISO
-          ditto -c -k --sequesterRsrc --keepParent MakeISO.app MakeISO-v1.1.zip
+          ditto -c -k --sequesterRsrc --keepParent MakeISO.app MakeISO-v1.2.zip
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MakeISO-v1.1
-          path: MakeISO-v1.1.zip
+          name: MakeISO-v1.2
+          path: MakeISO-v1.2.zip
