@@ -31,15 +31,4 @@ A simple, user-friendly macOS GUI tool for creating `.iso` and `.img` disk image
 3. Choose the output format (**ISO** or **IMG**).
 4. Click **"MakeISO!"** and choose where to save the file.
 
-## Building from Source
-
-If you want to build the project yourself:
-
-```bash
-git clone https://github.com/mwebsite/MakeISO.git
-cd MakeISO
-open MakeISO.xcodeproj
-```
-
-Build and run the project using Xcode.
 
